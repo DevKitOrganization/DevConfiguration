@@ -532,6 +532,31 @@ struct ConfigVariableListViewModelTests: RandomValueGenerating {
     }
 
 
+    // MARK: - showsCustomContent
+
+    @Test
+    mutating func showsCustomContentIsTrueWhenSearchTextIsEmpty() {
+        // set up with empty search text
+        let document = makeDocument()
+        let viewModel = makeViewModel(document: document)
+
+        // exercise & expect the custom content is shown
+        #expect(viewModel.showsCustomContent)
+    }
+
+
+    @Test
+    mutating func showsCustomContentIsFalseWhenSearchTextIsNotEmpty() {
+        // set up with non-empty search text
+        let document = makeDocument()
+        let viewModel = makeViewModel(document: document)
+        viewModel.searchText = randomAlphanumericString()
+
+        // exercise & expect the custom content is hidden
+        #expect(!viewModel.showsCustomContent)
+    }
+
+
     // MARK: - totalVariableCount
 
     @Test

@@ -14,7 +14,7 @@ import SwiftUI
 ///
 /// `ConfigVariableListView` displays all registered configuration variables in a searchable, sorted list. Each row
 /// shows the variable's display name, key, current value, and a provider badge. Tapping a row navigates to the
-/// variable's detail view.
+/// variable's detail view. While a search is active, the custom content at the top of the list is hidden.
 ///
 /// The toolbar provides Cancel, Save, and an overflow menu with Undo, Redo, and Clear Editor Overrides actions.
 struct ConfigVariableListView<ViewModel: ConfigVariableListViewModeling, CustomContent: View>: View {
@@ -42,7 +42,9 @@ struct ConfigVariableListView<ViewModel: ConfigVariableListViewModeling, CustomC
     var body: some View {
         NavigationStack {
             List {
-                customContent
+                if viewModel.showsCustomContent {
+                    customContent
+                }
 
                 variablesSection
             }
@@ -61,6 +63,7 @@ struct ConfigVariableListView<ViewModel: ConfigVariableListViewModeling, CustomC
             }
             .toolbar { toolbarContent }
             .animation(.default, value: viewModel.showOverridesOnly)
+            .animation(.default, value: viewModel.showsCustomContent)
             .animation(.default, value: isPresentingSearch)
             .alert(localizedStringResource("editorView.saveAlert.title"), isPresented: $viewModel.isShowingSaveAlert) {
                 Button(localizedStringResource("editorView.saveAlert.saveButton")) {
@@ -233,7 +236,7 @@ extension ConfigVariableListView {
                 HStack(alignment: .firstTextBaseline) {
                     ProviderBadge(
                         providerName: item.providerName,
-                        color: providerColor(at: item.providerIndex),
+                        colors: providerColors(at: item.providerIndex),
                     )
                     Spacer()
                     Text(item.isSecret ? "••••••••" : item.currentValue)

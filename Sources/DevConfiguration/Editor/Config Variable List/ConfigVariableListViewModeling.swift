@@ -23,6 +23,12 @@ protocol ConfigVariableListViewModeling: Observable {
     /// The current search text for filtering variables.
     var searchText: String { get set }
 
+    /// Whether the list shows the editor’s custom content.
+    ///
+    /// The custom content is hidden while the search text is non-empty, so search results show only matching
+    /// variables.
+    var showsCustomContent: Bool { get }
+
     /// Whether the list is filtered to show only variables with overrides.
     var showOverridesOnly: Bool { get set }
 

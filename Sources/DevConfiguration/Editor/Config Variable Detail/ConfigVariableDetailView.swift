@@ -193,7 +193,7 @@ extension ConfigVariableDetailView {
                     } label: {
                         ProviderBadge(
                             providerName: providerValue.providerName,
-                            color: providerColor(at: providerValue.providerIndex),
+                            colors: providerColors(at: providerValue.providerIndex),
                             isActive: providerValue.isActive,
                         )
                         .strikethrough(!providerValue.contentTypeMatches)

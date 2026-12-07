@@ -1,6 +1,17 @@
 # DevConfiguration Changelog
 
 
+## 1.0.1: December 7, 2026
+
+This is a small release that makes two fixes to the config editor:
+
+  - Provider badges are now legible in dark mode. Each badge’s text color is fixed for its
+    background color instead of changing with the color scheme, so light backgrounds like yellow
+    and cyan use black text, and inactive badges use dark gray text.
+  - While searching, the editor hides the custom content at the top of its list, so search
+    results show only matching variables.
+
+
 ## 1.0.0: November 24, 2026
 
 This is DevConfiguration’s first stable release. It requires Swift 6.4 (Xcode 27) to build. It also
