@@ -46,6 +46,7 @@ public struct ConfigVariableEditor<CustomContent: View>: View {
     ///   - reader: The configuration variable reader. If the reader was not created with `isEditorEnabled` set to
     ///     `true`, the view is empty.
     ///   - customContent: A view builder that produces custom content to display in a section at the top of the list.
+    ///     The custom content is hidden while the user is searching.
     ///   - dismiss: An optional closure called when the editor is dismissed. It receives the registered variables whose
     ///     overrides changed, or an empty array if dismissed without saving. If `nil`, the environment's dismiss action
     ///     is used.

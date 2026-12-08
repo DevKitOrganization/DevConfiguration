@@ -85,6 +85,11 @@ final class ConfigVariableListViewModel: ConfigVariableListViewModeling {
     }
 
 
+    var showsCustomContent: Bool {
+        searchText.isEmpty
+    }
+
+
     var hasAnyOverrides: Bool {
         document.registeredVariables.values.contains { document.hasOverride(forKey: $0.key) }
     }
