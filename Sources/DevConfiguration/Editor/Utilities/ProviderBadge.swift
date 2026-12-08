@@ -78,7 +78,7 @@ func providerColors(at index: Int?) -> ProviderBadgeColors {
         ProviderBadgeColors(background: .green, foreground: .black),
         ProviderBadgeColors(background: .yellow, foreground: .black),
         ProviderBadgeColors(background: .orange, foreground: .black),
-        ProviderBadgeColors(background: .pink, foreground: .black),
+        ProviderBadgeColors(background: .pink, foreground: .white),
         ProviderBadgeColors(background: .indigo, foreground: .white),
         ProviderBadgeColors(background: .purple, foreground: .white),
     ]
@@ -94,7 +94,7 @@ func providerColors(at index: Int?) -> ProviderBadgeColors {
             ProviderBadge(providerName: "Provider \(index)", colors: providerColors(at: index))
         }
 
-        ProviderBadge(providerName: "Provider 9", colors: providerColors(at: 0), isActive: false)
+        ProviderBadge(providerName: "Inactive", colors: providerColors(at: 0), isActive: false)
     }
     .padding()
 }
