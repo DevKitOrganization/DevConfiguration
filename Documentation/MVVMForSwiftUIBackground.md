@@ -18,10 +18,9 @@ Before we begin, let’s discuss our goals. We’re interested in writing code t
   - *Testable*: building correct, adaptable, and maintainable code is very difficult without a large
     suite of automated tests. Thus we need to architect our code so that it is easy to test using
     standard unit and integration testing techniques.
-  - *Portable*: while we primarily write apps that target iOS, that may not always be the
-    case. We may support other Apple platforms—tvOS, watchOS, or macOS—or we may ship
-    different kinds of apps, e.g., iMessage extensions or command-line tools for testing.
-    Our code should be portable enough to enable these use cases.
+  - *Portable*: our code should work across Apple platforms—iOS, macOS, tvOS, visionOS, and
+    watchOS—and across different kinds of products, e.g., app extensions, widgets, or
+    command-line tools. We shouldn’t assume a particular platform or UI unless we have to.
   - *Efficient*: our code should always aim to efficiently use a device’s resources. We should avoid
     using any more CPU, memory, battery, or network data allocations than is needed.
 
@@ -39,9 +38,9 @@ components in the architecture.
   - *Models* represent your application’s concepts and operations. That is, they “model” the
     problem domain of your app, independent of any particular UI representation. The model layer is
     where the real work of your app happens. Because it’s independent of the UI, it should be
-    largely reusable and portable. For example, the business logic involved in performing a
-    restaurant search, fetching a menu, and adding a menu item to a cart should work the same,
-    regardless of what your UI looks like.
+    largely reusable and portable. For example, the business logic involved in searching for data,
+    loading the details of a result, and saving a user’s changes should work the same, regardless
+    of what your UI looks like.
   - *Views* represent the user interface of your application. While this obviously includes
     traditional parts of your UI, like buttons and screens, it also includes non-visual UI, like
     speech and textual interfaces. It could go so far as to include a scripting interface since that
